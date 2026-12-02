@@ -1,0 +1,641 @@
+{
+  "type": "report",
+  "report": {
+    "product": "Duolingo",
+    "summary": "The clearest complaint is the 2025 Energy system, which drains free users' Energy even on correct answers and cuts sessions short. On Trustpilot, the biggest issues are unexpected renewal charges, refund refusals, and hard-to-reach support. Serious and intermediate learners also say the content is repetitive, sometimes wrong, and light on grammar, and some leave for alternatives like Babbel.",
+    "overall_sentiment": "mixed",
+    "themes": [
+      {
+        "title": "Energy system limits free practice",
+        "description": "Since the 2025 switch from Hearts to Energy, free users spend Energy on every exercise, including correct answers. Energy recharges slowly, so users can only do a few lessons before they are blocked or pushed to pay.",
+        "severity": "high",
+        "frequency": "very_common",
+        "affected_users": "Free users, especially those who want longer study sessions; many otherwise like the app",
+        "quotes": [
+          {
+            "text": "You use energy even on correct answers",
+            "source_id": "S2"
+          },
+          {
+            "text": "this new energy system feels like a marketing trap",
+            "source_id": "S1"
+          },
+          {
+            "text": "The energy takes forever to fully charge and then when I do a few lessons it runs out!",
+            "source_id": "S3"
+          }
+        ],
+        "opportunity": {
+          "problem_statement": "Free learners need a way to complete a meaningful study session without being cut off, because spending Energy on correct answers feels like a penalty for practicing rather than for making mistakes.",
+          "suggested_fix": "Stop deducting Energy for correct answers (charge only for mistakes, or refund Energy for perfect exercises) and A/B test the effect on retention and conversion.",
+          "reach": 5,
+          "impact": 4,
+          "confidence": 4,
+          "effort": 2
+        }
+      },
+      {
+        "title": "Surprise renewals and refund refusals",
+        "description": "Users report that trials or subscriptions renewed without a reminder and charged them large amounts. They then got passed between Duolingo, Apple, and their bank when asking for a refund.",
+        "severity": "critical",
+        "frequency": "common",
+        "affected_users": "Free-trial starters, paying subscribers, and Family Plan customers",
+        "quotes": [
+          {
+            "text": "It never reminded me and has now taken £100+ out of my account",
+            "source_id": "S32"
+          },
+          {
+            "text": "Duolingo wouldn't refund, Apple would refund, commonwealth bank wouldn't refund.",
+            "source_id": "S29"
+          }
+        ],
+        "opportunity": {
+          "problem_statement": "Subscribers need a way to know a charge is coming and to undo an unwanted renewal, because surprise charges with no refund path turn users into vocal detractors.",
+          "suggested_fix": "Send an in-app and email reminder several days before any trial conversion or annual renewal, and add a self-serve refund request for renewals cancelled shortly after charging.",
+          "reach": 3,
+          "impact": 5,
+          "confidence": 3,
+          "effort": 2
+        }
+      },
+      {
+        "title": "Repetitive, error-prone teaching content",
+        "description": "Learners report wrong definitions, odd sentences, repetitive drills, little grammar explanation, and weak support for non-Latin scripts and listening. Some stop using the app for this reason.",
+        "severity": "medium",
+        "frequency": "common",
+        "affected_users": "Intermediate and serious learners, learners of non-Latin-script languages (e.g. Ukrainian, Mandarin, Japanese), and long-time users after the redesign",
+        "quotes": [
+          {
+            "text": "sometimes, the definitions ARE WRONG!",
+            "source_id": "S28"
+          },
+          {
+            "text": "you've no doubt encountered weird and nonsensical sentences",
+            "source_id": "S57"
+          },
+          {
+            "text": "I got bored of Duolingo's repetitiveness so I tried Babbel",
+            "source_id": "S45"
+          }
+        ],
+        "opportunity": {
+          "problem_statement": "Serious learners need a way to understand grammar and practice realistic language, because repetitive drills and odd or wrong sentences make them doubt they are actually progressing.",
+          "suggested_fix": "Add a one-tap 'report wrong or unnatural sentence' flow that feeds a content-fix queue, and add short grammar notes to units in the most-complained-about courses.",
+          "reach": 4,
+          "impact": 3,
+          "confidence": 3,
+          "effort": 4
+        }
+      },
+      {
+        "title": "Exercises crash and block progress",
+        "description": "Some users hit an exercise that crashes every time, leaving them unable to move forward, and they worry about losing their streaks. The status page also shows several 'increased errors' incidents in 2025.",
+        "severity": "high",
+        "frequency": "occasional",
+        "affected_users": "Daily users, especially those protecting long streaks",
+        "quotes": [
+          {
+            "text": "One exercise crashes every time I use it and I can't get beyond that",
+            "source_id": "S30"
+          }
+        ],
+        "opportunity": {
+          "problem_statement": "Daily learners need a way to keep progressing when an exercise breaks, because being stuck threatens their streak, which is their main reason to come back.",
+          "suggested_fix": "Let users skip a repeatedly crashing exercise without penalty, and automatically protect streaks during logged outage incidents.",
+          "reach": 2,
+          "impact": 4,
+          "confidence": 2,
+          "effort": 3
+        }
+      },
+      {
+        "title": "No route to human support",
+        "description": "Users with billing or bug problems say they get routed to the Help Centre or an automated AI loop and never reach a person who can fix their issue.",
+        "severity": "medium",
+        "frequency": "occasional",
+        "affected_users": "Users with billing disputes or blocking bugs",
+        "quotes": [
+          {
+            "text": "Billing problems and an endless AI support loop",
+            "source_id": "S31"
+          }
+        ],
+        "opportunity": {
+          "problem_statement": "Users with money or account problems need a way to reach a person who can act, because automated loops make an already frustrating charge feel deliberate.",
+          "suggested_fix": "Add a human escalation path for billing and refund tickets after one failed automated resolution.",
+          "reach": 2,
+          "impact": 3,
+          "confidence": 2,
+          "effort": 2
+        }
+      }
+    ],
+    "top_recommendation": {
+      "title": "Stop charging Energy for correct answers",
+      "rationale": "Energy is the only complaint that showed up in all three App Store review pages (S1, S2, S3) and in secondary analyses. It mostly comes from users who otherwise like the app, so it is the widest pain point and the most likely to cost goodwill. It is also a rules change rather than a rebuild. Be careful about going straight to unlimited Energy, though: one reviewer (S2) said removing all limits takes away the pressure to get answers right, which suggests charging only for mistakes is the better fix."
+    },
+    "coverage_notes": "The evidence comes from about 15 sources: App Store reviews, Trustpilot, a few blogs, and secondary articles. Reddit, G2/Capterra, Hacker News, and direct Google Play reviews are missing, so counts are rough tallies, not measured frequencies. Trustpilot leans heavily toward billing complaints, and the App Store average is about 4.7 stars, so these complaints come from a vocal minority. The figure that 45% of negative sentiment is about Energy (S5) could not be verified. The dated App Store reviews are from August 2025, right after Energy launched, so it is worth checking whether that complaint has faded since. Two themes were left out because they had no direct user quotes: (1) too many ads and upsells, manipulative gamification, and a childish tone (a paraphrased mention in S31, plus ads mentioned in S3); (2) distrust of the April–May 2025 'AI-first' push (S10–S19), which is reported second-hand only and with no evidence that it caused users to leave. Duolingo English Test complaints, such as the exam freezing and unfair flagging (S27), concern a separate product and should be tracked separately. Before acting, run the missing Reddit, Google Play, and cancellation-reason searches to confirm the Energy and billing themes."
+  },
+  "themes": [
+    {
+      "title": "Energy system limits free practice",
+      "description": "Since the 2025 switch from Hearts to Energy, free users spend Energy on every exercise, including correct answers. Energy recharges slowly, so users can only do a few lessons before they are blocked or pushed to pay.",
+      "severity": "high",
+      "frequency": "very_common",
+      "affected_users": "Free users, especially those who want longer study sessions; many otherwise like the app",
+      "quotes": [
+        {
+          "text": "You use energy even on correct answers",
+          "source_id": "S2"
+        },
+        {
+          "text": "this new energy system feels like a marketing trap",
+          "source_id": "S1"
+        },
+        {
+          "text": "The energy takes forever to fully charge and then when I do a few lessons it runs out!",
+          "source_id": "S3"
+        }
+      ],
+      "opportunity": {
+        "problem_statement": "Free learners need a way to complete a meaningful study session without being cut off, because spending Energy on correct answers feels like a penalty for practicing rather than for making mistakes.",
+        "suggested_fix": "Stop deducting Energy for correct answers (charge only for mistakes, or refund Energy for perfect exercises) and A/B test the effect on retention and conversion.",
+        "reach": 5,
+        "impact": 4,
+        "confidence": 4,
+        "effort": 2
+      },
+      "rice": 40
+    },
+    {
+      "title": "Surprise renewals and refund refusals",
+      "description": "Users report that trials or subscriptions renewed without a reminder and charged them large amounts. They then got passed between Duolingo, Apple, and their bank when asking for a refund.",
+      "severity": "critical",
+      "frequency": "common",
+      "affected_users": "Free-trial starters, paying subscribers, and Family Plan customers",
+      "quotes": [
+        {
+          "text": "It never reminded me and has now taken £100+ out of my account",
+          "source_id": "S32"
+        },
+        {
+          "text": "Duolingo wouldn't refund, Apple would refund, commonwealth bank wouldn't refund.",
+          "source_id": "S29"
+        }
+      ],
+      "opportunity": {
+        "problem_statement": "Subscribers need a way to know a charge is coming and to undo an unwanted renewal, because surprise charges with no refund path turn users into vocal detractors.",
+        "suggested_fix": "Send an in-app and email reminder several days before any trial conversion or annual renewal, and add a self-serve refund request for renewals cancelled shortly after charging.",
+        "reach": 3,
+        "impact": 5,
+        "confidence": 3,
+        "effort": 2
+      },
+      "rice": 22.5
+    },
+    {
+      "title": "Repetitive, error-prone teaching content",
+      "description": "Learners report wrong definitions, odd sentences, repetitive drills, little grammar explanation, and weak support for non-Latin scripts and listening. Some stop using the app for this reason.",
+      "severity": "medium",
+      "frequency": "common",
+      "affected_users": "Intermediate and serious learners, learners of non-Latin-script languages (e.g. Ukrainian, Mandarin, Japanese), and long-time users after the redesign",
+      "quotes": [
+        {
+          "text": "sometimes, the definitions ARE WRONG!",
+          "source_id": "S28"
+        },
+        {
+          "text": "you've no doubt encountered weird and nonsensical sentences",
+          "source_id": "S57"
+        },
+        {
+          "text": "I got bored of Duolingo's repetitiveness so I tried Babbel",
+          "source_id": "S45"
+        }
+      ],
+      "opportunity": {
+        "problem_statement": "Serious learners need a way to understand grammar and practice realistic language, because repetitive drills and odd or wrong sentences make them doubt they are actually progressing.",
+        "suggested_fix": "Add a one-tap 'report wrong or unnatural sentence' flow that feeds a content-fix queue, and add short grammar notes to units in the most-complained-about courses.",
+        "reach": 4,
+        "impact": 3,
+        "confidence": 3,
+        "effort": 4
+      },
+      "rice": 9
+    },
+    {
+      "title": "No route to human support",
+      "description": "Users with billing or bug problems say they get routed to the Help Centre or an automated AI loop and never reach a person who can fix their issue.",
+      "severity": "medium",
+      "frequency": "occasional",
+      "affected_users": "Users with billing disputes or blocking bugs",
+      "quotes": [
+        {
+          "text": "Billing problems and an endless AI support loop",
+          "source_id": "S31"
+        }
+      ],
+      "opportunity": {
+        "problem_statement": "Users with money or account problems need a way to reach a person who can act, because automated loops make an already frustrating charge feel deliberate.",
+        "suggested_fix": "Add a human escalation path for billing and refund tickets after one failed automated resolution.",
+        "reach": 2,
+        "impact": 3,
+        "confidence": 2,
+        "effort": 2
+      },
+      "rice": 6
+    },
+    {
+      "title": "Exercises crash and block progress",
+      "description": "Some users hit an exercise that crashes every time, leaving them unable to move forward, and they worry about losing their streaks. The status page also shows several 'increased errors' incidents in 2025.",
+      "severity": "high",
+      "frequency": "occasional",
+      "affected_users": "Daily users, especially those protecting long streaks",
+      "quotes": [
+        {
+          "text": "One exercise crashes every time I use it and I can't get beyond that",
+          "source_id": "S30"
+        }
+      ],
+      "opportunity": {
+        "problem_statement": "Daily learners need a way to keep progressing when an exercise breaks, because being stuck threatens their streak, which is their main reason to come back.",
+        "suggested_fix": "Let users skip a repeatedly crashing exercise without penalty, and automatically protect streaks during logged outage incidents.",
+        "reach": 2,
+        "impact": 4,
+        "confidence": 2,
+        "effort": 3
+      },
+      "rice": 5.3
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Duolingo: Language & Chess - Ratings & Reviews - App Store",
+      "url": "https://apps.apple.com/cy/app/duolingo-language-chess/id570060128?see-all=reviews&platform=iphone"
+    },
+    {
+      "id": "S2",
+      "title": "Duolingo: Language & Chess - Ratings & Reviews - App Store",
+      "url": "https://apps.apple.com/vc/app/duolingo-language-chess/id570060128?see-all=reviews&platform=ipad"
+    },
+    {
+      "id": "S3",
+      "title": "Duolingo: Language Lessons - Ratings & Reviews - App Store",
+      "url": "https://apps.apple.com/us/app/duolingo-language-lessons/id570060128?see-all=reviews&platform=iphone"
+    },
+    {
+      "id": "S4",
+      "title": "Duolingo Review 2026: Pricing, Limits & Alternatives",
+      "url": "https://www.myengineeringbuddy.com/blog/duolingo-reviews-pricing-alternatives-2026/"
+    },
+    {
+      "id": "S5",
+      "title": "Duolingo Review 2026: An Honest Look After Years of Daily Use",
+      "url": "https://languageappguide.com/app-reviews/duolingo-review/"
+    },
+    {
+      "id": "S6",
+      "title": "Duolingo Review Analysis: 49M Users vs the Owl's Monetization Trap",
+      "url": "https://approast.app/duolingo"
+    },
+    {
+      "id": "S7",
+      "title": "Duolingo Reviews, Pricing & Alternatives",
+      "url": "https://tools.us.org/tools/duolingo/"
+    },
+    {
+      "id": "S8",
+      "title": "duolingo energy",
+      "url": "https://blog.duolingo.com/duolingo-energy/"
+    },
+    {
+      "id": "S9",
+      "title": "Duolingo icon",
+      "url": "https://www.alternativeto.net/software/duolingo/about/"
+    },
+    {
+      "id": "S10",
+      "title": "Duolingo’s AI shift faced backlash, then fueled a $1B surge",
+      "url": "https://creators.yahoo.com/lifestyle/story/duolingos-ai-shift-faced-backlash-then-fueled-a-1b-surge-033456855.html"
+    },
+    {
+      "id": "S11",
+      "title": "Duolingo's \"AI-First\" Controversy",
+      "url": "https://knowyourmeme.com/memes/events/duolingos-ai-first-controversy"
+    },
+    {
+      "id": "S12",
+      "title": "How Duolingo is doing after it’s AI-first backlash",
+      "url": "https://ghfalcon.com/21674/showcase/how-duolingo-is-doing-after-its-ai-first-backlash-and-what-it-tells-us/"
+    },
+    {
+      "id": "S13",
+      "title": "After Duolingo Announced Its AI-First Strategy, It Went Silent",
+      "url": "https://www.inc.com/robin-landa/duolingo-made-a-huge-announcement-what-happened-next-was-anything-but-expected/91193614"
+    },
+    {
+      "id": "S14",
+      "title": "Duolingo cuts contractors; 'AI-first' backlash",
+      "url": "https://vibegraveyard.ai/story/duolingo-ai-backlash/"
+    },
+    {
+      "id": "S15",
+      "title": "Duolingo Faces Backlash as they Claim to be an AI First ...",
+      "url": "https://www.performancedigital.com/duolingo-faces-backlash-as-they-claim-to-be-an-ai-first-company"
+    },
+    {
+      "id": "S16",
+      "title": "Exploring Duolingo’s “AI-first” controversy — Innovating with AI",
+      "url": "https://innovatingwithai.com/exploring-duolingos-ai-first-controversy/"
+    },
+    {
+      "id": "S17",
+      "title": "Duolingo's \"AI-first\" memo drew a backlash. Its user numbers kept climbing.",
+      "url": "https://realworldwire.com/case/duolingo-ai-first/"
+    },
+    {
+      "id": "S18",
+      "title": "Why Did Duolingo Walk Back AI-First? Lessons for Language Teachers",
+      "url": "https://edumo.io/blog/duolingo-ai-reversal-language-teachers"
+    },
+    {
+      "id": "S19",
+      "title": "Why Duolingo Faced Huge Backlash Over AI-First Strategy",
+      "url": "https://unanswered.io/guide/duolingo-ai-backlash-reasons"
+    },
+    {
+      "id": "S20",
+      "title": "Duolingo Is Bringing New 'Energy' to Language Learning",
+      "url": "https://www.aol.com/news/duolingo-bringing-energy-language-learning-120004759.html"
+    },
+    {
+      "id": "S21",
+      "title": "Ĝis Revido, Duolingo",
+      "url": "https://tmsullivan.substack.com/p/gis-revido-duolingo"
+    },
+    {
+      "id": "S22",
+      "title": "duolingo tips and tricks",
+      "url": "https://mvanec.substack.com/p/duolingo-tips-and-tricks"
+    },
+    {
+      "id": "S23",
+      "title": "itch.io",
+      "url": "https://itch.io/post/10430286"
+    },
+    {
+      "id": "S24",
+      "title": "Duolingo is currently experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/9wgg078y5qhx"
+    },
+    {
+      "id": "S25",
+      "title": "Discuss Scratch",
+      "url": "https://scratch.mit.edu/discuss/post/7864477"
+    },
+    {
+      "id": "S26",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/74b012pgknz7"
+    },
+    {
+      "id": "S27",
+      "title": "Duolingo Reviews",
+      "url": "https://www.trustpilot.com/review/englishtest.duolingo.com"
+    },
+    {
+      "id": "S28",
+      "title": "Duolingo Reviews",
+      "url": "https://au.trustpilot.com/review/duolingo.com"
+    },
+    {
+      "id": "S29",
+      "title": "Duolingo Reviews",
+      "url": "https://www.trustpilot.com/review/duolingo.com?page=2"
+    },
+    {
+      "id": "S30",
+      "title": "Duolingo Reviews",
+      "url": "https://www.trustpilot.com/review/duolingo.com?page=7"
+    },
+    {
+      "id": "S31",
+      "title": "Duolingo Reviews",
+      "url": "https://www.trustpilot.com/review/duolingo.com?page=3"
+    },
+    {
+      "id": "S32",
+      "title": "Duolingo Reviews",
+      "url": "https://ie.trustpilot.com/review/duolingo.com"
+    },
+    {
+      "id": "S33",
+      "title": "Duolingo Reviews",
+      "url": "https://www.trustpilot.com/review/duolingo.com?page=9"
+    },
+    {
+      "id": "S34",
+      "title": "Duolingo Reviews",
+      "url": "https://www.trustpilot.com/review/duolingo.com?page=4"
+    },
+    {
+      "id": "S35",
+      "title": "www.trustpilot.com",
+      "url": "https://www.trustpilot.com/review/doulingo.com"
+    },
+    {
+      "id": "S36",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/sncmltf5tjz4"
+    },
+    {
+      "id": "S37",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/9w47hdtf4hb3"
+    },
+    {
+      "id": "S38",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/v8lbb081k3vy"
+    },
+    {
+      "id": "S39",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/1gznnnllpcb7"
+    },
+    {
+      "id": "S40",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/4lq85r2ylqvh"
+    },
+    {
+      "id": "S41",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/0byd20z2cwnj"
+    },
+    {
+      "id": "S42",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/w8d33q7shl74"
+    },
+    {
+      "id": "S43",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/mygflh38cjzp"
+    },
+    {
+      "id": "S44",
+      "title": "Duolingo is experiencing increased errors",
+      "url": "https://status.duolingo.com/incidents/xtqhxrhj3cbx"
+    },
+    {
+      "id": "S45",
+      "title": "Goodbye, Duolingo; I've found a much better language-learning app",
+      "url": "https://www.androidauthority.com/goodbye-duolingo-i-found-much-better-language-learning-app-3653981/"
+    },
+    {
+      "id": "S46",
+      "title": "babbel vs duolingo 20260608T013057450Z",
+      "url": "https://blog.manamana.ai/posts/en-article-babbel-vs-duolingo-20260608t013057450z"
+    },
+    {
+      "id": "S47",
+      "title": "Duolingo vs Babbel in 2026: Why I Switched to Duolingo?",
+      "url": "https://www.gamsgo.com/blog/duolingo-vs-babbel"
+    },
+    {
+      "id": "S48",
+      "title": "germanys duolingo competitor babbel sets its sights on the u s",
+      "url": "https://techcrunch.com/2017/05/06/germanys-duolingo-competitor-babbel-sets-its-sights-on-the-u-s/?ncid=rss"
+    },
+    {
+      "id": "S49",
+      "title": "Image Credits:Getty Images",
+      "url": "https://techcrunch.com/?p=1752730"
+    },
+    {
+      "id": "S50",
+      "title": "techcrunch.com",
+      "url": "https://techcrunch.com/?p=1486087"
+    },
+    {
+      "id": "S51",
+      "title": "Babbel Alternatives",
+      "url": "https://alternativeto.net/software/babbel/?p=14"
+    },
+    {
+      "id": "S52",
+      "title": "How to Blend Duolingo & Babbel with Traditional Methods",
+      "url": "https://quentinljeanson.substack.com/p/how-to-blend-duolingo-and-babbel"
+    },
+    {
+      "id": "S53",
+      "title": "Babbel AlternativesLanguage Learning Tools and other similar apps like Babbel",
+      "url": "https://www.alternativeto.net/software/babbel/"
+    },
+    {
+      "id": "S54",
+      "title": "Antisemitism on Reddit",
+      "url": "https://en.wikipedia.org/wiki/Antisemitism_on_Reddit"
+    },
+    {
+      "id": "S55",
+      "title": "Duolingo",
+      "url": "https://en.wikipedia.org/wiki/Duolingo"
+    },
+    {
+      "id": "S56",
+      "title": "duolingos update redesign luis von ahn interview rcna44655",
+      "url": "https://www.nbcnews.com/tech/tech-news/duolingos-update-redesign-luis-von-ahn-interview-rcna44655"
+    },
+    {
+      "id": "S57",
+      "title": "duolingo annoyances",
+      "url": "https://mvanec.substack.com/p/duolingo-annoyances"
+    },
+    {
+      "id": "S58",
+      "title": "Why is Duolingo attacking JK Rowling in its German lessons?",
+      "url": "https://cjstrachan.substack.com/p/why-is-duolingo-attacking-jk-rowling"
+    },
+    {
+      "id": "S59",
+      "title": "Gia Evans’s Reviews > Diavola > Status Update",
+      "url": "https://www.goodreads.com/user_status/show/1231048639"
+    },
+    {
+      "id": "S60",
+      "title": "guide to duolingo practice hub",
+      "url": "https://blog.duolingo.com/guide-to-duolingo-practice-hub/"
+    },
+    {
+      "id": "S61",
+      "title": "new duolingo home screen design",
+      "url": "https://blog.duolingo.com/new-duolingo-home-screen-design"
+    },
+    {
+      "id": "S62",
+      "title": "Duolingo Max Review [UPDATED 2025] - Is It Worth The Cost? - duoplanet",
+      "url": "https://duoplanet.com/duolingo-max-review/"
+    },
+    {
+      "id": "S63",
+      "title": "Is Duolingo Max Worth It? Real Cost and Features for 2026 - Nibble Blog",
+      "url": "https://nibble-app.com/blog/is-duolingo-max-worth-it"
+    },
+    {
+      "id": "S64",
+      "title": "Duolingo Max Review 2026: Pricing, Pros & Cons - AI Tools",
+      "url": "https://aitoolsofthetrade.com/reviews/duolingo-max"
+    },
+    {
+      "id": "S65",
+      "title": "Duolingo's Max Could Be An Inflection Point For Subscription Monetization, Analyst Says",
+      "url": "https://benzinga.com/z/31810150"
+    },
+    {
+      "id": "S66",
+      "title": "Duolingo launches new subscription tier with access to AI tutor powered by GPT-4",
+      "url": "https://techcrunch.com/2023/03/14/duolingo-launches-new-subscription-tier-with-access-to-ai-tutor-powered-by-gpt-4/embed/"
+    },
+    {
+      "id": "S67",
+      "title": "Duolingo's Max Could Be An Inflection Point For Subscription Monetization, Analyst Says",
+      "url": "https://de.tradingview.com/news/benzinga:22a707d54094b:0-duolingo-s-max-could-be-an-inflection-point-for-subscription-monetization-analyst-says"
+    },
+    {
+      "id": "S68",
+      "title": "duolingos max could be an inflection point for subscription monetization analyst sa",
+      "url": "https://benzinga.com/analyst-ratings/analyst-color/23/04/31810150/duolingos-max-could-be-an-inflection-point-for-subscription-monetization-analyst-sa"
+    },
+    {
+      "id": "S69",
+      "title": "Duolingo Family Plan: Shocking Details Revealed! - Jhu Innovations",
+      "url": "https://stripe.jhu.edu/news/duolingo-family-plan-shocking-details-revealed"
+    },
+    {
+      "id": "S70",
+      "title": "benzinga.com",
+      "url": "https://benzinga.com/z/39045085"
+    },
+    {
+      "id": "S71",
+      "title": "duolingos pushy paywall play smart or risky",
+      "url": "https://finviz.com/news/133361/duolingos-pushy-paywall-play-smart-or-risky"
+    }
+  ],
+  "mode": "search",
+  "generatedAt": "2026-12-02",
+  "searches": [
+    "duolingo app store reviews energy system",
+    "duolingo AI first backlash users",
+    "duolingo hearts energy complaint reddit",
+    "duolingo trustpilot reviews",
+    "duolingo reddit complaints 2025",
+    "duolingo switched to babbel why",
+    "duolingo path update reddit hate",
+    "duolingo max subscription price complaints"
+  ]
+}
