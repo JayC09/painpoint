@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { StreamEvent } from "@/lib/schema";
 import sample from "@/lib/samples/duolingo.json";
+import { SearchIcon } from "./icons";
 import { ReportView, type ReportData } from "./report-view";
 
 type Mode = "search" | "paste";
@@ -128,11 +129,11 @@ export function PainPointApp() {
   return (
     <div className="flex flex-col gap-12">
       <form onSubmit={run} className="flex flex-col gap-5" aria-busy={running}>
-        <div role="tablist" aria-label="Input mode" className="inline-flex w-fit rounded-full border border-[var(--line)] p-1 text-sm">
+        <div role="tablist" aria-label="Input mode" className="inline-flex w-fit max-w-full rounded-full border border-[var(--line)] p-1 text-sm">
           {(
             [
               ["search", "Research a product"],
-              ["paste", "Paste your own feedback"],
+              ["paste", "Paste feedback"],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -142,7 +143,7 @@ export function PainPointApp() {
               aria-selected={mode === value}
               onClick={() => setMode(value)}
               disabled={running}
-              className={`rounded-full px-4 py-1.5 transition-colors ${
+              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 font-medium transition-colors sm:px-4 ${
                 mode === value ? "bg-[var(--ink)] text-[var(--paper)]" : "text-[var(--muted)] hover:text-[var(--ink)]"
               }`}
             >
@@ -151,39 +152,40 @@ export function PainPointApp() {
           ))}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+        <div className={`grid gap-3 ${mode === "search" ? "sm:grid-cols-[1fr_auto]" : ""}`}>
           <label className="sr-only" htmlFor="product">Product name</label>
           <input
             id="product"
             value={product}
             onChange={(e) => setProduct(e.target.value)}
             maxLength={80}
-            placeholder={mode === "search" ? "What's wrong with… e.g. Notion, Spotify, Duolingo" : "Product name"}
+            placeholder={mode === "search" ? "Product, e.g. Notion or Spotify" : "Product name"}
             className="field text-lg"
             autoComplete="off"
             disabled={running}
           />
           {mode === "search" && (
-            <button type="submit" disabled={!canSubmit} className="btn-primary">
+            <button type="submit" disabled={!canSubmit} className="btn-primary order-last sm:order-none">
               Find pain points
             </button>
           )}
+          {mode === "search" && (
+            <div className="sm:col-span-2">
+              <label className="sr-only" htmlFor="focus">Focus area (optional)</label>
+              <input
+                id="focus"
+                value={focus}
+                onChange={(e) => setFocus(e.target.value)}
+                maxLength={80}
+                placeholder="Optional focus: onboarding, pricing, mobile app…"
+                className="field text-sm"
+                disabled={running}
+              />
+            </div>
+          )}
         </div>
 
-        {mode === "search" ? (
-          <div>
-            <label className="sr-only" htmlFor="focus">Focus area (optional)</label>
-            <input
-              id="focus"
-              value={focus}
-              onChange={(e) => setFocus(e.target.value)}
-              maxLength={80}
-              placeholder="Optional focus: onboarding, pricing, mobile app…"
-              className="field text-sm"
-              disabled={running}
-            />
-          </div>
-        ) : (
+        {mode === "paste" && (
           <div className="flex flex-col gap-3">
             <label className="sr-only" htmlFor="feedback">Feedback</label>
             <textarea
@@ -193,11 +195,11 @@ export function PainPointApp() {
               rows={9}
               maxLength={60000}
               placeholder={"Paste support tickets, NPS comments, interview notes or reviews.\nOne piece of feedback per line."}
-              className="field resize-y font-mono text-sm leading-relaxed"
+              className="field resize-y text-[15px] leading-relaxed"
               disabled={running}
             />
             <div className="flex items-center justify-between gap-4">
-              <p className="text-xs text-[var(--muted)]">
+              <p className="meta">
                 Not stored. Sent to Claude only to write this report.
               </p>
               <button type="submit" disabled={!canSubmit} className="btn-primary">
@@ -208,7 +210,7 @@ export function PainPointApp() {
         )}
 
         {!running && !result && (
-          <p className="text-sm text-[var(--muted)]">
+          <p className="meta">
             3 free reports per day.{" "}
             <button type="button" onClick={showSample} className="link">
               See a sample report on Duolingo
@@ -218,10 +220,10 @@ export function PainPointApp() {
       </form>
 
       {running && (
-        <section aria-live="polite" className="rounded-2xl border border-[var(--line)] p-6">
+        <section aria-live="polite" className="rise rounded-2xl border border-[var(--line)] bg-[var(--surface)]/50 p-5 sm:p-6">
           <div className="flex items-baseline justify-between gap-4">
             <p className="font-medium">{status}…</p>
-            <p className="tabular-nums text-sm text-[var(--muted)]">
+            <p className="num meta">
               {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}
             </p>
           </div>
@@ -230,14 +232,14 @@ export function PainPointApp() {
           </div>
           {mode === "search" && (
             <>
-              <p className="mt-4 text-sm text-[var(--muted)]">
+              <p className="meta mt-4">
                 {sourceCount > 0 ? `${sourceCount} sources found so far. ` : ""}Usually takes about 2 minutes.
               </p>
               {searches.length > 0 && (
                 <ul className="mt-4 flex flex-col gap-1.5 text-sm">
                   {searches.map((q, i) => (
-                    <li key={i} className="flex gap-2 text-[var(--muted)]">
-                      <span aria-hidden className="text-[var(--accent)]">↳</span>
+                    <li key={i} className="rise flex items-center gap-2.5 text-[var(--ink-soft)]">
+                      <SearchIcon className="shrink-0 text-[var(--accent)]" />
                       <span>Searched “{q}”</span>
                     </li>
                   ))}
@@ -261,14 +263,14 @@ export function PainPointApp() {
       )}
 
       {result && (
-        <div ref={reportRef} className="scroll-mt-8">
+        <div ref={reportRef} className="rise scroll-mt-8">
           {result.cached && !isSample && (
             <p className="mb-6 rounded-xl bg-[var(--surface)] px-4 py-3 text-sm">
               Someone researched {result.report.product} recently, so this is that report from {result.generatedAt}. It didn&apos;t use one of your free reports.
             </p>
           )}
           {isSample && (
-            <p className="mb-6 rounded-xl bg-[var(--accent)]/10 px-4 py-3 text-sm">
+            <p className="mb-8 rounded-xl bg-[var(--accent-tint)] px-4 py-3 text-sm">
               Sample report, generated {SAMPLE.generatedAt}. Run your own above.
             </p>
           )}
