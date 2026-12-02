@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PainPointApp } from "@/components/painpoint-app";
 
 export default function Home() {
@@ -7,9 +8,14 @@ export default function Home() {
         <p className="heading text-xl">
           Pain<span className="text-[var(--accent)]">Point</span>
         </p>
-        <a href="https://github.com/JayC09/painpoint" target="_blank" rel="noopener noreferrer" className="link meta">
-          View source on GitHub
-        </a>
+        <nav className="flex items-center gap-5">
+          <Link href="/case-study" className="link meta">
+            Case study
+          </Link>
+          <a href="https://github.com/JayC09/painpoint" target="_blank" rel="noopener noreferrer" className="link meta">
+            GitHub
+          </a>
+        </nav>
       </header>
 
       <section className="mt-16 mb-10 sm:mt-24 sm:mb-12">
