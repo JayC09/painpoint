@@ -66,9 +66,19 @@ export function rankThemes(report: Report, sources: Source[]): RankedTheme[] {
     .sort((a, b) => b.rice - a.rice);
 }
 
+export type ReportEvent = {
+  type: "report";
+  report: Report;
+  themes: RankedTheme[];
+  sources: Source[];
+  mode: "search" | "paste";
+  generatedAt: string;
+  cached?: boolean;
+};
+
 export type StreamEvent =
   | { type: "status"; message: string }
   | { type: "search"; query: string }
   | { type: "sources"; count: number }
-  | { type: "report"; report: Report; themes: RankedTheme[]; sources: Source[]; mode: "search" | "paste" }
+  | ReportEvent
   | { type: "error"; message: string };

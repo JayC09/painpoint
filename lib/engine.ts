@@ -1,10 +1,13 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import { ReportSchema, rankThemes, type Source, type StreamEvent } from "./schema";
+import { ReportSchema, rankThemes, type ReportEvent, type Source, type StreamEvent } from "./schema";
 
-const MODEL = "claude-opus-5-5";
+const today = () => new Date().toISOString().slice(0, 10);
+
+// Sonnet 5.5: chosen for cost (about half of Opus) with strong research quality.
+const MODEL = "claude-sonnet-5-5";
 const BETAS: Anthropic.Beta.AnthropicBeta[] = ["server-side-fallback-2026-07-01"];
-const MAX_SEARCHES = 8;
+const MAX_SEARCHES = 4; // every search adds results the model re-reads, so cost grows faster than linearly
 const MAX_PAUSE_RESUMES = 3;
 
 const client = new Anthropic();
@@ -15,7 +18,12 @@ const RESEARCH_SYSTEM = `You are a product researcher helping a product manager 
 
 Use web search to find genuine user feedback about the product: Reddit threads, app store reviews, G2/Capterra/Trustpilot reviews, Hacker News, community forums, and support forums. Prefer recent feedback (last 12-18 months) and first-hand user voices over news articles, listicles or marketing pages.
 
-Search several different angles (e.g. "<product> reddit problems", "<product> app store reviews", "<product> g2 cons", "<product> vs <competitor> switched"). Then write research notes:
+You have at most 4 searches, so make each one count and cover a different source type, for example:
+1. "<product> reddit complaints"
+2. "<product> app store reviews" (or Google Play)
+3. "<product> trustpilot OR g2 OR capterra reviews"
+4. "<product> vs <main competitor> switched why"
+Stop searching once you have enough evidence. Then write concise research notes:
 - Group findings into candidate pain points.
 - Under each, include short verbatim user quotes, and after each quote put the exact URL it came from in parentheses.
 - Note roughly how often each issue came up and who seemed affected.
@@ -52,7 +60,7 @@ async function research(product: string, focus: string | undefined, emit: Emit) 
       betas: BETAS,
       fallbacks: "default",
       system: RESEARCH_SYSTEM,
-      output_config: { effort: "medium" },
+      output_config: { effort: "low" },
       tools: [{ type: "web_search_20260209", name: "web_search", max_uses: MAX_SEARCHES }],
       messages,
     });
@@ -123,7 +131,9 @@ export async function runSearchReport(product: string, focus: string | undefined
   const { notes, sources } = await research(product, focus, emit);
   emit({ type: "status", message: `Read ${sources.length} sources. Writing the report` });
   const report = await synthesize(product, notes, sources);
-  emit({ type: "report", report, themes: rankThemes(report, sources), sources, mode: "search" });
+  const event: ReportEvent = { type: "report", report, themes: rankThemes(report, sources), sources, mode: "search", generatedAt: today() };
+  emit(event);
+  return event;
 }
 
 export async function runPasteReport(product: string, feedback: string, emit: Emit) {
@@ -138,5 +148,5 @@ export async function runPasteReport(product: string, feedback: string, emit: Em
   const material = entries.map((e, i) => `[F${i + 1}] ${e}`).join("\n");
   emit({ type: "status", message: `Analyzing ${entries.length} pieces of feedback` });
   const report = await synthesize(product, material, sources);
-  emit({ type: "report", report, themes: rankThemes(report, sources), sources, mode: "paste" });
+  emit({ type: "report", report, themes: rankThemes(report, sources), sources, mode: "paste", generatedAt: today() });
 }

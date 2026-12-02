@@ -7,7 +7,7 @@ const makeClient = () => createClient({ url: process.env.REDIS_URL });
 type RedisClient = ReturnType<typeof makeClient>;
 let clientPromise: Promise<RedisClient> | null = null;
 
-function getClient(): Promise<RedisClient> {
+export function getClient(): Promise<RedisClient> {
   if (!process.env.REDIS_URL) throw new Error("REDIS_URL is not set");
   if (!clientPromise) {
     const client = makeClient();

@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { runPasteReport, runSearchReport, UserFacingError } from "@/lib/engine";
+import { cacheReport, getCachedReport } from "@/lib/cache";
 import { takeReport } from "@/lib/ratelimit";
 import type { StreamEvent } from "@/lib/schema";
 
@@ -32,16 +33,34 @@ export async function POST(req: Request) {
   if (mode === "paste" && !feedback) return badRequest("Paste some feedback first.");
   if (feedback.length > MAX_FEEDBACK_CHARS) return badRequest("That's too much feedback at once. Paste up to about 60,000 characters.");
 
+  const encoder = new TextEncoder();
+  const line = (event: StreamEvent) => encoder.encode(JSON.stringify(event) + "\n");
+  const headers = { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" };
+
+  // A recent report on the same product is served free and doesn't use up the visitor's allowance.
+  if (mode === "search") {
+    const cached = await getCachedReport(product, focus);
+    if (cached) {
+      const body = new ReadableStream({
+        start(controller) {
+          controller.enqueue(line({ type: "status", message: `Found a report on ${cached.report.product} from ${cached.generatedAt}` }));
+          controller.enqueue(line(cached));
+          controller.close();
+        },
+      });
+      return new Response(body, { headers });
+    }
+  }
+
   const limit = await takeReport(clientIp(req));
   if (!limit.ok) return badRequest(limit.reason, 429);
 
-  const encoder = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
-      const emit = (event: StreamEvent) => controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+      const emit = (event: StreamEvent) => controller.enqueue(line(event));
       try {
         if (mode === "paste") await runPasteReport(product, feedback, emit);
-        else await runSearchReport(product, focus, emit);
+        else await cacheReport(product, focus, await runSearchReport(product, focus, emit));
       } catch (err) {
         let message = "Something went wrong while building the report. Please try again.";
         if (err instanceof UserFacingError) message = err.message;
@@ -55,7 +74,5 @@ export async function POST(req: Request) {
     },
   });
 
-  return new Response(stream, {
-    headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
-  });
+  return new Response(stream, { headers });
 }

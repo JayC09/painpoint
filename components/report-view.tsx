@@ -10,6 +10,7 @@ export type ReportData = {
   mode: "search" | "paste";
   generatedAt: string;
   searches: string[];
+  cached?: boolean;
 };
 
 const SENTIMENT: Record<Report["overall_sentiment"], string> = {

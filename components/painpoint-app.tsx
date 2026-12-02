@@ -56,7 +56,7 @@ export function PainPointApp() {
         setSourceCount(event.count);
         break;
       case "report":
-        setResult({ ...event, generatedAt: new Date().toISOString().slice(0, 10), searches: [] });
+        setResult({ ...event, searches: [] });
         setPhase("done");
         break;
       case "error":
@@ -262,6 +262,11 @@ export function PainPointApp() {
 
       {result && (
         <div ref={reportRef} className="scroll-mt-8">
+          {result.cached && !isSample && (
+            <p className="mb-6 rounded-xl bg-[var(--surface)] px-4 py-3 text-sm">
+              Someone researched {result.report.product} recently, so this is that report from {result.generatedAt}. It didn&apos;t use one of your free reports.
+            </p>
+          )}
           {isSample && (
             <p className="mb-6 rounded-xl bg-[var(--accent)]/10 px-4 py-3 text-sm">
               Sample report, generated {SAMPLE.generatedAt}. Run your own above.
